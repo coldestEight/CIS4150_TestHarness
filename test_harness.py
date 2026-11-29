@@ -1,5 +1,5 @@
 from selenium import webdriver
-from examples.site_checks import test_heading, test_title
+from test_workshop_registration import test_initial_workshops_and_prices, test_web_development_price_and_availability, test_ai_workshop_price_and_availability, test_minimum_one_ticket_price, test_maximum_five_tickets_price, test_student_discount_twenty_percent, test_student_discount_multiple_tickets, test_removing_student_discount_restores_total, test_optional_promo_code_blank, test_missing_required_name_blocks_registration, test_missing_required_email_blocks_registration, test_zero_tickets_blocks_registration, test_six_tickets_exceeds_maximum, test_request_exceeding_available_seats, test_successful_registration_and_reset
 
 
 def run_tests(driver, url, functions, test_set_title):
@@ -30,10 +30,13 @@ def run_tests(driver, url, functions, test_set_title):
 
 def main():
     driver = webdriver.Chrome()
-    url = "https://example.com"
+    url = "http://localhost:3000/"
+
+    test_functions = [test_initial_workshops_and_prices, test_web_development_price_and_availability, test_ai_workshop_price_and_availability, test_minimum_one_ticket_price, test_maximum_five_tickets_price, test_student_discount_twenty_percent, test_student_discount_multiple_tickets, test_removing_student_discount_restores_total, test_optional_promo_code_blank, test_missing_required_name_blocks_registration, test_missing_required_email_blocks_registration, test_zero_tickets_blocks_registration, test_six_tickets_exceeds_maximum, test_request_exceeding_available_seats, test_successful_registration_and_reset]
+
     try:
         report = run_tests(
-            driver, url, [test_title, test_heading], "Example tests"
+            driver, url, test_functions, "Screenshot Tests"
         )
         return 1 if report["failed"] else 0
     finally:
